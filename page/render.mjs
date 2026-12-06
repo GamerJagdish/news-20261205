@@ -1,67 +1,68 @@
-// Renders page/front.html to entry.png (1024x1024) with headless Edge or Chromium,
-// then writes 300px and 512px previews to out/ so the page can be checked at the
-// size the judge reads it. Usage: node page/render.mjs
+// node page/render.mjs
+// Draws page/front.html with a headless Chromium-family browser (Edge on this machine)
+// into entry.png at 1024 x 1024, then makes 300 px and 512 px copies in out/ by
+// showing the same PNG scaled down, which is roughly how small the judge may see it.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
 import { tmpdir } from "node:os";
+import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const pageDir = dirname(fileURLToPath(import.meta.url));
-const repo = resolve(pageDir, "..");
-const outDir = join(repo, "out");
-mkdirSync(outDir, { recursive: true });
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, "..");
+const out = path.join(root, "out");
+mkdirSync(out, { recursive: true });
 
-const browsers = [
+const candidates = [
   process.env.BROWSER,
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
   "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "/usr/bin/chromium",
+  "/usr/bin/chromium-browser",
   "/usr/bin/google-chrome",
-].filter(Boolean);
-const browser = browsers.find((p) => existsSync(p));
-if (!browser) throw new Error("no Edge or Chromium found; set BROWSER");
+];
+const browser = candidates.find((p) => p && existsSync(p));
+if (!browser) {
+  console.error("No Edge/Chrome/Chromium found; set BROWSER to one.");
+  process.exit(1);
+}
+// Its own profile, so a browser window that is already open cannot take the job over.
+const profile = path.join(tmpdir(), "news-20261205-render");
 
-function shot(html, png, size) {
-  const started = Date.now() - 1000;
+const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+
+function capture(pageFile, pngFile, side) {
+  const since = Date.now() - 1000;
   execFileSync(browser, [
-    "--headless=new",
-    "--disable-gpu",
-    "--hide-scrollbars",
-    "--force-device-scale-factor=1",
-    "--default-background-color=00000000",
-    `--window-size=${size},${size}`,
+    "--headless=new", "--disable-gpu", "--hide-scrollbars",
+    "--force-device-scale-factor=1", // ignore Windows display scaling
+    `--window-size=${side},${side}`,
     "--virtual-time-budget=4000",
-    // A profile of its own, so a browser already open elsewhere cannot swallow the job.
-    `--user-data-dir=${join(tmpdir(), "news-20261205-edge")}`,
-    `--screenshot=${png}`,
-    pathToFileURL(html).href,
+    `--user-data-dir=${profile}`,
+    `--screenshot=${pngFile}`,
+    pathToFileURL(pageFile).href,
   ], { stdio: "ignore" });
-  // On Windows the Edge launcher can return before the headless child has written
-  // the screenshot: wait until a fresh file is there and its size holds still.
-  const t0 = Date.now();
-  let last = -1;
-  while (Date.now() - t0 < 30000) {
-    const ok = existsSync(png) && statSync(png).mtimeMs >= started;
-    const size = ok ? statSync(png).size : -1;
-    if (ok && size > 0 && size === last) return;
-    last = size;
-    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 400);
+  // The Windows launcher may exit before its headless child has saved the file:
+  // wait for a file newer than this call whose size has stopped changing.
+  let previous = -1;
+  for (let tries = 0; tries < 75; tries++) {
+    const fresh = existsSync(pngFile) && statSync(pngFile).mtimeMs >= since;
+    const size = fresh ? statSync(pngFile).size : -1;
+    if (size > 0 && size === previous) return size;
+    previous = size;
+    pause(400);
   }
-  throw new Error(`no screenshot written to ${png}`);
+  throw new Error(`browser wrote no screenshot to ${pngFile}`);
 }
 
-const front = join(pageDir, "front.html");
-const entry = join(repo, "entry.png");
-shot(front, entry, 1024);
-console.log(`entry.png ${statSync(entry).size} bytes`);
+const entry = path.join(root, "entry.png");
+console.log(`entry.png: ${capture(path.join(here, "front.html"), entry, 1024)} bytes`);
 
-// Small previews: the same PNG shown at 300px and 512px, as a judge might see it.
-for (const px of [300, 512]) {
-  const viewer = join(outDir, `view-${px}.html`);
-  writeFileSync(viewer, `<!doctype html><html><body style="margin:0;background:#fff">` +
-    `<img src="${pathToFileURL(entry).href}" style="width:${px}px;height:${px}px;display:block"></body></html>`);
-  shot(viewer, join(outDir, `preview-${px}.png`), px);
+for (const side of [300, 512]) {
+  const viewer = path.join(out, `view-${side}.html`);
+  writeFileSync(viewer, `<!doctype html><body style="margin:0;background:#fff">` +
+    `<img src="${pathToFileURL(entry).href}" width="${side}" height="${side}" style="display:block">`);
+  capture(viewer, path.join(out, `preview-${side}.png`), side);
 }
-console.log("previews in out/");
+console.log("out/preview-300.png and out/preview-512.png written");
