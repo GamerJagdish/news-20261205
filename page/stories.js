@@ -137,4 +137,4 @@ const BRIEFS = [
   { region: 'N. AMERICA', field: 'culture', place: 'Hollywood', text: 'Chicago Med’s Marlyne Barrett dies, 48', src: 'Deadline', sure: 'CONFIRMED' },
 ];
 
-const CHECK = '<b>Every story above happened or was first reported on Sat 5 Dec 2026.</b> Left out as <b>Friday 4 Dec</b> news: US F-16 downed near Hormuz · Fujian tunnel fire · Waltz named press secretary · Bolton’s sentence · Plateau village raids · chess game 9 (Saturday was a rest day).';
+const CHECK = '<b>Every story above happened or was first reported on Sat 5 Dec 2026, as reported that day: none is a forecast.</b> Left out as <b>Friday 4 Dec</b> news: US F-16 downed near Hormuz · Fujian tunnel fire · Waltz named press secretary · Bolton’s sentence · Plateau village raids · chess game 9 (Saturday was a rest day).';
