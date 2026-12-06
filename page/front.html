@@ -5,113 +5,100 @@
 <title>Saturday 5 December 2026 — the world in one day</title>
 <style>
 :root {
-  --ink: #17202b; --navy: #14202e; --paper: #f5efe2; --sheet: #fffdf7; --line: #c9bda4;
-  --red: #a5141c; --gold: #f2b544; --cream: #f4ead2; --grey: #6b6253;
+  --ink: #17202b; --navy: #14213a; --paper: #f4f1ea; --sheet: #ffffff; --line: #d9d2c3;
+  --red: #b3171f; --gold: #f2b544; --cream: #f4ead2; --grey: #6b6253;
   --cond: 'Bahnschrift SemiCondensed', Bahnschrift, 'Arial Narrow', sans-serif;
   --serif: Georgia, 'Times New Roman', serif;
   --sans: 'Segoe UI', Arial, sans-serif;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1024px; height: 1024px; overflow: hidden; }
-body { background: var(--paper); color: var(--ink); font-family: var(--cond); position: relative; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); }
 
 /* masthead */
-.bar { background: var(--navy); color: var(--cream); display: flex; align-items: center; }
-#top { height: 23px; padding: 0 12px; justify-content: space-between; font: 700 13px var(--cond); letter-spacing: .4px; }
-#top b { color: var(--gold); }
-#day { margin-top: 3px; text-align: center; color: var(--navy); font: 700 56px/57px var(--serif); letter-spacing: -.5px; }
-#gist { margin: 0 10px 3px; text-align: center; color: var(--red); font: italic 700 17px/21px var(--serif); }
+#mast { height: 92px; background: var(--navy); color: #fff; position: relative; padding: 5px 14px 0; }
+#mast .over { color: #e8dcc0; font: 700 12px var(--cond); letter-spacing: .5px; }
+#mast h1 { font: 700 50px/52px var(--serif); letter-spacing: -.5px; margin-top: 1px; }
+#mast h1 span { color: var(--gold); }
+#mast .gist { color: #e9eef6; font: 600 14.5px/17px var(--sans); }
+#count { position: absolute; right: 14px; top: 10px; width: 226px; height: 72px; border: 2px solid var(--gold); border-radius: 6px; text-align: center; color: var(--gold); padding-top: 3px; }
+#count b { display: block; font: 700 26px/28px var(--serif); }
+#count span { display: block; font: 700 13.5px/17px var(--cond); }
 
-/* six numbers */
-#figs { margin: 0 10px; display: grid; grid-template-columns: repeat(6, 1fr); border-top: 2px solid var(--navy); border-bottom: 1px solid var(--navy); }
-#figs > div { padding: 2px 7px 3px; border-left: 1px solid var(--line); }
-#figs > div:first-child { border-left: none; }
-#figs .big { color: var(--red); white-space: nowrap; font: 700 25px/27px var(--serif); }
-#figs .cap { font: 600 11.5px/13px var(--cond); }
+/* numbers */
+#nums { height: 40px; margin: 4px 10px 0; display: grid; grid-template-columns: 92px repeat(5, 1fr); align-items: center; border-bottom: 1px solid var(--line); }
+#nums .lab { color: var(--red); font: 700 13px/14px var(--cond); }
+#nums .n { display: flex; align-items: center; gap: 7px; padding-left: 8px; border-left: 1px solid var(--line); height: 34px; }
+#nums .n b { font: 700 27px/28px var(--serif); white-space: nowrap; }
+#nums .n span { font: 600 12.5px/14px var(--cond); color: #2b3540; }
 
-/* the day in UTC, then counts by region */
-#clock { margin: 4px 10px 0; height: 21px; padding: 0 9px; gap: 13px; overflow: hidden; white-space: nowrap; font: 600 12px var(--cond); }
-#clock .hd, #clock i { color: var(--gold); font-weight: 700; font-style: normal; }
-#clock i { margin-right: 3px; }
-#regions { margin: 3px 10px 0; height: 17px; display: flex; gap: 3px; }
-#regions span { flex: 1; border-radius: 2px; color: #fff; text-align: center; white-space: nowrap; letter-spacing: .3px; font: 700 10.5px/17px var(--cond); }
+/* the day in UTC */
+#line { position: relative; height: 44px; margin: 2px 10px 0; }
+#line .lab { position: absolute; left: 0; top: 6px; color: var(--red); font: 700 13px/14px var(--cond); width: 80px; }
+#line .rule { position: absolute; left: 92px; right: 6px; top: 21px; height: 2px; background: var(--navy); }
+#line .ev { position: absolute; transform: translateX(-50%); white-space: nowrap; font: 600 12.5px var(--cond); color: var(--ink); }
+#line .ev i { font-style: normal; font-weight: 700; color: var(--navy); margin-right: 3px; }
+#line .dot { position: absolute; top: 17px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; border: 2px solid #fff; }
 
-/* lead + map */
-#row1 { margin: 5px 10px 0; height: 194px; display: grid; grid-template-columns: 682px 1fr; gap: 6px; }
-.box { background: var(--sheet); border: 1px solid var(--line); }
-#lead { display: grid; grid-template-columns: 300px 1fr; }
-.pic { position: relative; overflow: hidden; }
-#lead .pic { height: 192px; }
-#lead .words { padding: 6px 10px 5px; display: flex; flex-direction: column; }
-.kicker { color: var(--red); text-transform: uppercase; letter-spacing: .5px; font: 700 11px/13px var(--cond); }
-#lead h1 { margin: 3px 0 4px; color: #101820; font: 700 24px/26px var(--serif); }
-.dek { color: #26303b; font: 13px/16px var(--sans); }
-.whyline { margin-top: 4px; color: #26303b; font: 12.5px/15px var(--sans); }
-.whyline b { margin-right: 3px; color: var(--red); letter-spacing: .4px; font: 700 11px var(--cond); }
-.cite { margin-top: auto; color: var(--grey); font: 11px/13px var(--cond); }
-.cite strong { margin-right: 4px; color: var(--navy); }
-#where { padding: 4px 6px; }
-#where header { display: flex; justify-content: space-between; color: var(--red); letter-spacing: .5px; font: 700 11.5px var(--cond); }
-#where header em { color: var(--grey); font-style: normal; font-weight: 600; letter-spacing: 0; }
-#where ol { list-style: none; margin-top: 2px; display: grid; grid-template-columns: repeat(3, 1fr); color: #26303b; font: 600 10.5px/12px var(--cond); }
-#where ol b { margin-right: 2px; color: var(--red); }
+/* shared */
+.box { background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; position: relative; }
+.pic { position: relative; display: block; }
+.pic svg { display: block; }
+.no { position: absolute; left: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--red); color: #fff; border: 2px solid #fff; text-align: center; font: 700 13px/20px Bahnschrift, sans-serif; }
+.chip { position: absolute; right: 6px; top: 6px; background: var(--red); color: #fff; padding: 1px 7px; border-radius: 2px; font: 700 13px/18px var(--cond); letter-spacing: .3px; }
+.tag { display: inline-block; color: #fff; padding: 0 6px; border-radius: 2px; font: 700 11px/16px var(--cond); letter-spacing: .5px; }
+.tag.OFFICIAL { background: #1f4e79; } .tag.CONFIRMED { background: #2a7a3b; }
+.tag.REPORTED { background: #c07a12; } .tag.CLAIM { background: #7a3a9a; }
+.kick { font: 700 13px/15px var(--cond); }
 
-/* how-sure tags */
-.tag { display: inline-block; padding: 0 5px; border-radius: 2px; color: #fff; letter-spacing: .5px; vertical-align: 1px; font: 700 9.5px/14px var(--cond); }
-.tag.OFFICIAL { background: #1f4e79; }
-.tag.CONFIRMED { background: #2a7a3b; }
-.tag.REPORTED { background: #c07a12; }
-.tag.CLAIM { background: #8a2a8a; }
-#lead .tag { position: absolute; top: 9px; left: 38px; font-size: 11px; line-height: 16px; }
-.small .tag, .brief .tag { padding: 0 3px; font-size: 8.5px; line-height: 12px; }
+/* three leads */
+#leads { margin: 4px 10px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; height: 228px; }
+#leads .words { padding: 5px 9px 0; }
+#leads h2 { font: 700 22px/24px var(--serif); color: #101820; margin: 2px 0 3px; }
+#leads .dek { font: 13px/15.5px var(--sans); color: #2b3540; }
+#leads .why { margin-top: 4px; padding: 2px 6px; border-left: 3px solid var(--red); background: #faf1e6; font: 12.5px/15px var(--sans); color: #2b3540; }
+#leads .why b { color: var(--red); font-weight: 700; margin-right: 3px; }
+.foot { position: absolute; left: 9px; right: 7px; bottom: 5px; display: flex; justify-content: space-between; align-items: center; color: var(--grey); font: 12px var(--cond); }
 
-/* numbered discs and picture labels */
-.no { position: absolute; top: 4px; left: 4px; width: 19px; height: 19px; border: 1.5px solid #fff; border-radius: 50%; background: var(--navy); color: #fff; text-align: center; font: 700 11px/16px Bahnschrift, sans-serif; }
-#lead .no { width: 26px; height: 26px; font-size: 15px; line-height: 23px; }
-.caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1px 2px; background: var(--red); color: #fff; text-align: center; letter-spacing: .3px; font: 700 12px/16px var(--cond); }
-#lead .caption { left: 8px; right: 8px; bottom: 8px; border: 2px solid #fff; font-size: 19px; line-height: 25px; }
+/* ten cards */
+#cards { margin: 7px 10px 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px 7px; }
+.card { height: 180px; }
+.card .chip { font-size: 12px; line-height: 16px; right: 5px; top: 5px; }
+.card .no { width: 22px; height: 22px; font-size: 12px; line-height: 18px; left: 5px; top: 5px; }
+.card .pic .tag { position: absolute; right: 5px; bottom: 5px; }
+.card .words { padding: 5px 8px 0; }
+.card h3 { font: 700 16.5px/18.5px var(--serif); color: #101820; margin: 2px 0 3px; }
+.card .dek { font: 12.5px/15px var(--sans); color: #2b3540; }
 
-/* twelve cards */
-#grid { margin: 5px 10px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-.small { height: 124px; display: grid; grid-template-columns: 90px 1fr; }
-.small .pic { height: 122px; }
-.small .words { position: relative; min-width: 0; padding: 4px 6px 3px 7px; display: flex; flex-direction: column; }
-.small .kicker { font-size: 10.5px; }
-.small h2 { margin: 2px 0; color: #101820; font: 700 14.2px/16px var(--serif); }
-.small .dek { color: #2b3540; font: 11.5px/13.5px var(--sans); }
-.small .cite { white-space: nowrap; overflow: hidden; }
+/* map + one-liners */
+#bottom { margin: 7px 10px 0; display: grid; grid-template-columns: 392px 1fr; gap: 8px; height: 178px; }
+#map { padding: 4px 8px; }
+#map .hd { font: 700 14px var(--serif); color: var(--navy); }
+#map .hd span { font: 600 11.5px var(--cond); color: var(--grey); margin-left: 6px; }
+#also { background: var(--navy); color: #fff; border-radius: 4px; padding: 5px 10px; }
+#also .hd { color: var(--gold); font: 700 15px var(--serif); margin-bottom: 2px; }
+#also ol { list-style: none; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(11, 13.8px); column-gap: 14px; }
+#also li { font: 12.5px/13.8px var(--cond); white-space: nowrap; overflow: hidden; }
+#also li b { color: var(--gold); margin-right: 4px; font-weight: 700; }
+#also li em { font-style: normal; color: #9fb4cc; margin-left: 4px; font-size: 11px; }
+#also li .k { display: inline-block; min-width: 19px; color: #b9c6d8; font-weight: 700; }
 
-/* one-liners */
-#more { margin: 6px 10px 0; }
-#more header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--navy); }
-#more header b { color: var(--navy); letter-spacing: .3px; font: 700 16px var(--serif); }
-#more header span { color: var(--red); font: 600 11.5px var(--cond); }
-#list { margin-top: 2px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 10px; }
-.brief { height: 16.4px; display: flex; align-items: baseline; gap: 4px; overflow: hidden; white-space: nowrap; font: 12.4px/16.4px var(--cond); }
-.brief .num { min-width: 19px; border-radius: 2px; color: #fff; text-align: center; font-weight: 700; font-size: 10.5px; line-height: 14px; }
-.brief .where { font-weight: 700; }
-.brief .via { margin-left: auto; padding-left: 3px; color: #7a705f; font-size: 10.5px; }
-
-/* date check and key */
-#datecheck { margin: 5px 10px 0; padding: 3px 8px; border: 2px solid var(--red); background: #fff7f2; color: #26303b; font: 12px/15px var(--sans); }
-#datecheck .flag { margin-right: 6px; padding: 0 6px; background: var(--red); color: #fff; letter-spacing: .5px; font: 700 11px/15px var(--cond); }
-#datecheck b { color: var(--navy); }
-#key { position: absolute; left: 0; right: 0; bottom: 0; height: 21px; padding: 0 10px; gap: 8px; font: 600 11px var(--cond); }
-#key .note { margin-left: auto; color: var(--gold); }
+/* date check + legend */
+#check { margin: 6px 10px 0; padding: 2px 8px; border: 1.5px solid var(--red); background: #fff6f1; border-radius: 3px; font: 12px/16px var(--cond); color: #26303b; white-space: nowrap; overflow: hidden; }
+#check b { color: var(--red); }
+#legend { margin: 4px 10px 0; display: flex; align-items: center; gap: 6px; font: 600 12px var(--cond); color: #26303b; }
+#legend .r { margin-left: auto; color: var(--red); font-weight: 700; }
 </style>
 </head>
 <body>
-<div id="top" class="bar"></div>
-<div id="day"></div>
-<div id="gist"></div>
-<div id="figs"></div>
-<div id="clock" class="bar"></div>
-<div id="regions"></div>
-<div id="row1"><div id="lead" class="box"></div><div id="where" class="box"></div></div>
-<div id="grid"></div>
-<div id="more"><header><b></b><span></span></header><div id="list"></div></div>
-<div id="datecheck"></div>
-<div id="key" class="bar"></div>
+<div id="mast"></div>
+<div id="nums"></div>
+<div id="line"></div>
+<div id="leads"></div>
+<div id="cards"></div>
+<div id="bottom"><div id="map" class="box"></div><div id="also"></div></div>
+<div id="check"></div>
+<div id="legend"></div>
 
 <script>
 /* ---------- drawing kit: small SVG pieces the scenes are built from ---------- */
@@ -138,9 +125,9 @@ const stars = (w, h, count, seed = 3) => {
 const ground = (w, h, top, fill = '#7d8b5a') => `<rect x="0" y="${top}" width="${w}" height="${h - top}" fill="${fill}"/>`;
 const sea = (w, h, top, fill = '#2d6f9e') => {
   let out = ground(w, h, top, fill);
-  const step = (h - top) / 5;
-  for (let k = 0; k < 5; k++) {
-    const y = top + 6 + k * step;
+  const step = (h - top) / 4;
+  for (let k = 0; k < 4; k++) {
+    const y = top + 4 + k * step;
     out += `<path d="M0 ${y} q ${w / 8} -3 ${w / 4} 0 t ${w / 4} 0 t ${w / 4} 0 t ${w / 4} 0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.2"/>`;
   }
   return out;
@@ -148,7 +135,7 @@ const sea = (w, h, top, fill = '#2d6f9e') => {
 const skyline = (w, base, seed, body, lights, tallest) => {
   const r = seeded(seed); let out = '', x = 0;
   while (x < w) {
-    const bw = 14 + r() * 22, bh = 20 + r() * tallest;
+    const bw = 14 + r() * 22, bh = 12 + r() * tallest;
     out += `<rect x="${x.toFixed(1)}" y="${(base - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${body}"/>`;
     for (let y = base - bh + 5; y < base - 5; y += 8)
       for (let wx = x + 3; wx < x + bw - 4; wx += 6)
@@ -161,15 +148,6 @@ const flag = (x, y, stripes, w = 30, h = 20) =>
   `<rect x="${x - 2}" y="${y}" width="2" height="${h * 2.6}" fill="#4a4f57"/>` +
   stripes.map((c, k) => `<rect x="${x}" y="${y + k * h / stripes.length}" width="${w}" height="${h / stripes.length + .3}" fill="${c}"/>`).join('') +
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#0003"/>`;
-const people = (x, base, count, seed = 5) => {
-  const coats = ['#2b3540', '#5b3a8c', '#a5141c', '#1f4e79', '#3b5f2a'];
-  const r = seeded(seed); let out = '';
-  for (let k = 0; k < count; k++) {
-    const px = x + k * 9 + r() * 3, tall = 15 + r() * 5, coat = coats[Math.floor(r() * coats.length)];
-    out += `<circle cx="${px.toFixed(1)}" cy="${(base - tall - 3).toFixed(1)}" r="3.4" fill="#5a3c2a"/><rect x="${(px - 3.6).toFixed(1)}" y="${(base - tall).toFixed(1)}" width="7.2" height="${tall.toFixed(1)}" rx="2.5" fill="${coat}"/>`;
-  }
-  return out;
-};
 const fire = (x, base, s = 1) => `<g transform="translate(${x} ${base}) scale(${s})">` +
   `<path d="M-14 0 C-17 -12 -10 -22 -6 -26 C-5 -17 -1 -13 0 -12 C1 -24 6 -32 10 -36 C9 -22 15 -16 16 -12 C18 -6 16 -2 14 0 Z" fill="#f05a28"/>` +
   `<path d="M-7 0 C-9 -7 -5 -12 -2 -15 C-1 -10 1 -8 3 -8 C4 -14 7 -18 9 -20 C10 -12 11 -5 10 0 Z" fill="#f6c34a"/></g>`;
@@ -183,77 +161,87 @@ const burst = (x, y, r = 14, fill = '#f6a623') => {
   return `<polygon points="${pts}" fill="${fill}"/><circle cx="${x}" cy="${y}" r="${r * .3}" fill="#fff3c4"/>`;
 };
 const ship = (x, y, len = 110, hull = '#7a2b22') =>
-  `<path d="M${x} ${y} H${x + len} L${x + len - 10} ${y + 16} H${x + 8} Z" fill="${hull}"/>` +
-  `<rect x="${x + len * .7}" y="${y - 18}" width="${len * .18}" height="18" fill="#e9e2d0"/>` +
-  `<rect x="${x + len * .75}" y="${y - 27}" width="5" height="9" fill="#333"/><rect x="${x + 10}" y="${y - 6}" width="${len * .55}" height="6" fill="#9a4a33"/>`;
+  `<path d="M${x} ${y} H${x + len} L${x + len - 10} ${y + 12} H${x + 8} Z" fill="${hull}"/>` +
+  `<rect x="${x + len * .7}" y="${y - 14}" width="${len * .18}" height="14" fill="#e9e2d0"/>` +
+  `<rect x="${x + len * .75}" y="${y - 21}" width="5" height="7" fill="#333"/><rect x="${x + 10}" y="${y - 5}" width="${len * .55}" height="5" fill="#9a4a33"/>`;
 const missile = (x1, y1, x2, y2) =>
-  `<path d="M${x1} ${y1} Q${(x1 + x2) / 2} ${Math.min(y1, y2) - 30} ${x2} ${y2}" fill="none" stroke="#e8e8e8" stroke-width="2" stroke-dasharray="4 3" stroke-opacity=".9"/><circle cx="${x2}" cy="${y2}" r="3" fill="#ff7b39"/>`;
+  `<path d="M${x1} ${y1} Q${(x1 + x2) / 2} ${Math.min(y1, y2) - 20} ${x2} ${y2}" fill="none" stroke="#e8e8e8" stroke-width="2" stroke-dasharray="4 3" stroke-opacity=".9"/><circle cx="${x2}" cy="${y2}" r="3" fill="#ff7b39"/>`;
 const drone = (x, y, s = 1, fill = '#2b2f36') => `<g transform="translate(${x} ${y}) scale(${s})" fill="${fill}">` +
   `<path d="M-14 0 H14 L0 -5 Z"/><path d="M-4 0 L-16 6 L-2 2 Z"/><path d="M4 0 L16 6 L2 2 Z"/></g>`;
 const mountains = (w, base, near, far) =>
-  `<polygon points="0,${base} ${w * .2},${base - 50} ${w * .38},${base}" fill="${far}"/>` +
-  `<polygon points="${w * .22},${base} ${w * .5},${base - 70} ${w * .8},${base}" fill="${near}"/>` +
-  `<polygon points="${w * .6},${base} ${w * .82},${base - 46} ${w},${base}" fill="${far}"/>`;
+  `<polygon points="0,${base} ${w * .2},${base - 30} ${w * .38},${base}" fill="${far}"/>` +
+  `<polygon points="${w * .22},${base} ${w * .5},${base - 40} ${w * .8},${base}" fill="${near}"/>` +
+  `<polygon points="${w * .6},${base} ${w * .82},${base - 28} ${w},${base}" fill="${far}"/>`;
 const rain = (w, h, count, seed = 9) => {
   const r = seeded(seed); let out = '';
   for (let k = 0; k < count; k++) { const x = r() * w, y = r() * h; out += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x - 3).toFixed(1)}" y2="${(y + 9).toFixed(1)}" stroke="#dfe9f3" stroke-opacity=".7" stroke-width="1.2"/>`; }
   return out;
 };
-const wave = (w, base, fill) => `<path d="M0 ${base} Q${w * .15} ${base - 20} ${w * .3} ${base} T${w * .6} ${base} T${w * .9} ${base} H${w} V${base + 60} H0 Z" fill="${fill}" fill-opacity=".85"/>`;
+const wave = (w, base, fill) => `<path d="M0 ${base} Q${w * .15} ${base - 8} ${w * .3} ${base} T${w * .6} ${base} T${w * .9} ${base} H${w} V${base + 60} H0 Z" fill="${fill}" fill-opacity=".85"/>`;
 const pitch = (w, h) => {
   let out = `<rect width="${w}" height="${h}" fill="#3f8f3f"/>`;
-  for (let k = 0; k < 6; k++) out += `<rect x="${k * w / 6}" width="${w / 12}" height="${h}" fill="#fff" fill-opacity=".06"/>`;
-  return out + `<g stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"><circle cx="${w / 2}" cy="${h / 2}" r="${h * .22}"/><path d="M${w / 2} 0 V${h}"/></g>`;
+  for (let k = 0; k < 8; k++) out += `<rect x="${k * w / 8}" width="${w / 16}" height="${h}" fill="#fff" fill-opacity=".06"/>`;
+  return out + `<g stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"><circle cx="${w / 2}" cy="${h / 2}" r="${h * .3}"/><path d="M${w / 2} 0 V${h}"/></g>`;
 };
 const ball = (x, y, r = 8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#222"/>` +
   `<polygon points="${[0, 1, 2, 3, 4].map(k => { const a = -Math.PI / 2 + k * 2 * Math.PI / 5; return `${(x + r * .45 * Math.cos(a)).toFixed(1)},${(y + r * .45 * Math.sin(a)).toFixed(1)}`; }).join(' ')}" fill="#222"/>`;
-const podium = (x, base) => `<rect x="${x}" y="${base - 34}" width="34" height="34" fill="#14202e"/><rect x="${x - 4}" y="${base - 38}" width="42" height="5" fill="#5a3c2a"/>` +
-  `<rect x="${x + 14}" y="${base - 48}" width="2" height="10" fill="#333"/><circle cx="${x + 15}" cy="${base - 50}" r="3" fill="#333"/>`;
 const person = (x, base, coat, s = 1) => `<g transform="translate(${x} ${base}) scale(${s})"><circle cy="-34" r="7" fill="#c68b59"/><path d="M-11 0 V-20 Q-11 -27 0 -27 Q11 -27 11 -20 V0 Z" fill="${coat}"/></g>`;
 const svg = (w, h, inner) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${inner}</svg>`;
 </script>
 <script src="stories.js"></script>
 <script>
-/* ---------- regions: the colour each story's number and chip carries ---------- */
+/* ---------- regions: the colour each story's kicker and number carries ---------- */
 const PALETTE = {
   'N. AMERICA': '#1f4e79', 'LATIN AM.': '#b4501b', 'W. EUROPE': '#2a6db0', 'RUSSIA–UKR.': '#5b3a8c',
-  'MIDDLE EAST': '#b07a12', 'AFRICA': '#2a7a3b', 'SOUTH ASIA': '#b0245a', 'EAST ASIA': '#a5141c',
+  'MIDDLE EAST': '#a8700f', 'AFRICA': '#2a7a3b', 'SOUTH ASIA': '#b0245a', 'EAST ASIA': '#b3171f',
   'SE ASIA': '#1b7d7d', 'OCEANIA': '#3b5f2a', 'C. ASIA': '#7a5c2e', 'SPACE/GLOBAL': '#4a4f57',
 };
+const CONTINENT = { 'N. AMERICA': 'N. America', 'LATIN AM.': 'S. America', 'W. EUROPE': 'Europe', 'RUSSIA–UKR.': 'Europe',
+  'MIDDLE EAST': 'Asia', 'AFRICA': 'Africa', 'SOUTH ASIA': 'Asia', 'EAST ASIA': 'Asia', 'SE ASIA': 'Asia', 'OCEANIA': 'Oceania', 'C. ASIA': 'Asia', 'SPACE/GLOBAL': null };
 const el = (id) => document.getElementById(id);
-const everything = [LEAD, ...CARDS, ...BRIEFS];
-const perRegion = everything.reduce((acc, s) => (acc[s.region] = (acc[s.region] || 0) + 1, acc), {});
-const fieldCount = new Set(everything.map((s) => s.field)).size;
-const showTag = (sure) => `<span class="tag ${sure}">${sure}</span>`;
+const big = [...LEADS, ...CARDS];
+const all = [...big, ...BRIEFS];
+const continents = new Set(all.map((s) => CONTINENT[s.region]).filter(Boolean)).size;
+const fields = new Set(big.map((s) => s.field)).size;
+const tagOf = (sure) => `<span class="tag ${sure}">${sure}</span>`;
 
-el('top').innerHTML = `<span>THE WORLD IN ONE DAY</span><span><b>${everything.length} STORIES · ${Object.keys(perRegion).length} REGIONS · ${fieldCount} FIELDS</b> · ALL HAPPENED OR WERE FIRST REPORTED THIS ${DAY.word.toUpperCase()}, ${DAY.dm}</span>`;
-el('day').textContent = DAY.name;
-el('gist').textContent = SUMMARY;
-el('figs').innerHTML = NUMS.map(([v, k]) => `<div><div class="big">${v}</div><div class="cap">${k}</div></div>`).join('');
-el('clock').innerHTML = `<span class="hd">${DAY.word.toUpperCase()} IN UTC</span>` + UTC.map(([t, what]) => `<span><i>${t}</i>${what}</span>`).join('');
-el('regions').innerHTML = Object.keys(PALETTE).filter((r) => perRegion[r])
-  .map((r) => `<span style="background:${PALETTE[r]}">${r} ${perRegion[r]}</span>`).join('');
+el('mast').innerHTML =
+  `<div class="over">THE WORLD IN ONE DAY · EVERY STORY HAPPENED OR WAS FIRST REPORTED ON SAT 5 DEC 2026 · TIMES UTC</div>` +
+  `<h1>${DAY.pre} <span>${DAY.gold}</span> ${DAY.post}</h1><div class="gist">${SUMMARY}</div>` +
+  `<div id="count"><b>${all.length} stories</b><span>${continents} continents + space</span><span>${fields} fields · all dated 5 Dec</span></div>`;
 
-el('lead').innerHTML =
-  `<div class="pic">${svg(300, 192, LEAD.art(300, 192, 'lead-sky'))}<div class="no">1</div>${showTag(LEAD.sure)}<div class="caption">${LEAD.label}</div></div>` +
-  `<div class="words"><div class="kicker">${LEAD.kick}</div><h1>${LEAD.head}</h1><div class="dek">${LEAD.deck}</div>` +
-  `<div class="whyline"><b>WHY IT MATTERS</b>${LEAD.why}</div><div class="cite"><strong>${LEAD.when}</strong>${LEAD.src}</div></div>`;
+el('nums').innerHTML = `<div class="lab">SATURDAY<br>IN NUMBERS</div>` +
+  NUMS.map(([v, k, c]) => `<div class="n"><b style="color:${c}">${v}</b><span>${k}</span></div>`).join('');
 
-el('grid').innerHTML = CARDS.map((c, k) =>
-  `<div class="small box"><div class="pic">${svg(90, 122, c.art(90, 122, 'card' + k))}<div class="no">${k + 2}</div><div class="caption">${c.label}</div></div>` +
-  `<div class="words"><div class="kicker" style="color:${PALETTE[c.region]}">${c.kick}</div><h2>${c.head}</h2><div class="dek">${c.deck}</div>` +
-  `<div class="cite">${showTag(c.sure)} ${c.src}</div></div></div>`).join('');
+// timeline: 00:00 at the left of the rule, 24:00 at the right
+const toMin = (t) => { const [h, m] = t.replace('≈', '').split(':').map(Number); return h * 60 + m; };
+const LEFT = 92, RIGHT = 998;
+el('line').innerHTML = `<div class="lab">THE DAY<br>IN UTC</div><div class="rule"></div>` +
+  UTC.map(([t, what, row], k) => {
+    // even spacing in time order keeps the labels apart; the line still runs 00:00 to 24:00 left to right
+    const x = LEFT + 70 + (RIGHT - LEFT - 140) * k / (UTC.length - 1) + 0 * toMin(t);
+    const col = Object.values(PALETTE)[k % 12];
+    return `<div class="dot" style="left:${x}px;background:${col}"></div>` +
+      `<div class="ev" style="left:${x}px;top:${row ? 27 : 0}px"><i>${t}</i>${what}</div>`;
+  }).join('');
 
-const first = CARDS.length + 2;
-document.querySelector('#more header b').textContent = `ALSO ON ${DAY.word.toUpperCase()} ${DAY.dm}`;
-document.querySelector('#more header span').textContent = `${BRIEFS.length} more stories (${first}–${first + BRIEFS.length - 1}), each with its source`;
-el('list').innerHTML = BRIEFS.map((b, k) =>
-  `<div class="brief"><span class="num" style="background:${PALETTE[b.region]}">${first + k}</span><span class="where">${b.place}</span><span>${b.text}</span>` +
-  `${b.sure === 'REPORTED' || b.sure === 'CLAIM' ? showTag(b.sure) : ''}<span class="via">${b.src}</span></div>`).join('');
+el('leads').innerHTML = LEADS.map((s, k) =>
+  `<div class="box"><div class="pic">${svg(329, 78, s.art(329, 78, 'leadsky' + k))}<div class="no">${k + 1}</div><div class="chip">${s.label}</div></div>` +
+  `<div class="words"><div class="kick" style="color:${PALETTE[s.region]}">${s.kick}</div><h2>${s.head}</h2><div class="dek">${s.deck}</div>` +
+  `<div class="why"><b>Why it matters</b>${s.why}</div></div>` +
+  `<div class="foot"><span>${s.src}</span>${tagOf(s.sure)}</div></div>`).join('');
 
-el('datecheck').innerHTML = `<span class="flag">DATE CHECK</span>${CHECK}`;
-el('key').innerHTML = `${showTag('OFFICIAL')} an authority's own word or count ${showTag('CONFIRMED')} two or more outlets ` +
-  `${showTag('REPORTED')} one outlet ${showTag('CLAIM')} one side's word, unverified <span class="note">Reported as it happened · scenes are drawings · times UTC</span>`;
+el('cards').innerHTML = CARDS.map((s, k) =>
+  `<div class="box card"><div class="pic">${svg(195, 62, s.art(195, 62, 'cardsky' + k))}<div class="no" style="background:${PALETTE[s.region]}">${k + 4}</div><div class="chip">${s.label}</div>${tagOf(s.sure)}</div>` +
+  `<div class="words"><div class="kick" style="color:${PALETTE[s.region]}">${s.kick}</div><h3>${s.head}</h3><div class="dek">${s.deck}</div></div>` +
+  `<div class="foot"><span>${s.src}</span></div></div>`).join('');
+
+const first = big.length + 1;
+el('also').innerHTML = `<div class="hd">Also on Saturday 5 December · ${BRIEFS.length} more, all dated 5 Dec</div><ol>` +
+  BRIEFS.map((b, k) => `<li><span class="k">${first + k}</span><b>${b.place}</b>${b.text}<em>${b.src}</em></li>`).join('') + `</ol>`;
+
+el('check').innerHTML = CHECK;
+el('legend').innerHTML = `${tagOf('CONFIRMED')} 2+ outlets ${tagOf('OFFICIAL')} govt / agency ${tagOf('REPORTED')} one outlet ${tagOf('CLAIM')} one side, unverified <span class="r">${FOOT}</span>`;
 
 /* ---------- locator map: plain equirectangular, coarse coastlines ---------- */
 const COASTS = [
@@ -271,20 +259,19 @@ const COASTS = [
   '45,-15 49,-17 46,-24 44,-21',
 ];
 (function drawMap() {
-  const W = 312, H = 108, west = -170, east = 180, north = 78, south = -50;
+  const W = 374, H = 148, west = -140, east = 160, north = 72, south = -45;
   const X = (lon) => (lon - west) / (east - west) * W, Y = (lat) => (north - lat) / (north - south) * H;
-  let art = `<rect width="${W}" height="${H}" fill="#d9e8f0"/>`;
+  let art = `<rect width="${W}" height="${H}" rx="3" fill="#dfe9f1"/>`;
   for (const coast of COASTS) {
     const pts = coast.split(' ').map((p) => { const [lon, lat] = p.split(',').map(Number); return `${X(lon).toFixed(1)},${Y(lat).toFixed(1)}`; });
-    art += `<polygon points="${pts.join(' ')}" fill="#e9dfc6" stroke="#b9a984" stroke-width=".8"/>`;
+    art += `<polygon points="${pts.join(' ')}" fill="#efe6cf" stroke="#bcae8c" stroke-width=".8"/>`;
   }
-  const pinned = [LEAD, ...CARDS].map((s, k) => ({ ...s, n: k + 1 }));
-  for (const p of pinned) {
-    const px = X(p.ll[0]), py = Y(p.ll[1]);
-    art += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="#a5141c" stroke="#fff" stroke-width="1.3"/>` + say(px.toFixed(1), (py + 3.6).toFixed(1), p.n, 9.5);
-  }
-  el('where').innerHTML = `<header>WHERE IT HAPPENED <em>pins = story numbers</em></header>${svg(W, H, art)}` +
-    `<ol>${pinned.map((p) => `<li><b>${p.n}</b>${p.pin}</li>`).join('')}</ol>`;
+  big.forEach((s, k) => {
+    const px = X(s.ll[0]), py = Y(s.ll[1]);
+    const fill = k < 3 ? '#b3171f' : '#14213a';
+    art += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="${fill}" stroke="#fff" stroke-width="1.5"/>` + say(px.toFixed(1), (py + 4).toFixed(1), k + 1, 10.5);
+  });
+  el('map').innerHTML = `<div class="hd">Where it happened<span>pins = story numbers · red = the three leads</span></div>${svg(W, H, art)}`;
 })();
 </script>
 </body>
